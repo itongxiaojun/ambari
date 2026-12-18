@@ -251,8 +251,8 @@ gpgcheck=0</value>
   <property>
     <name>java_home_overrides</name>
     <display-name>Service and component Java home overrides</display-name>
-    <value>{"HDFS":{"home":"/usr/lib/jvm/jre-1.8.0-openjdk","version":8},"YARN":{"home":"/usr/lib/jvm/jre-1.8.0-openjdk","version":8},"TEZ":{"home":"/usr/lib/jvm/jre-1.8.0-openjdk","version":8},"HIVE":{"home":"/usr/lib/jvm/jre-1.8.0-openjdk","version":8}}</value>
-    <description>JSON map of service or component names to a pre-installed Java home and feature version. Component entries take precedence. Example: {"SOLR":{"home":"/usr/lib/jvm/java-17","version":17}}. The default keeps the Hadoop family (HDFS/YARN/TEZ/HIVE) on the Java 8 baseline used by Hadoop 3.3.6/Hive 3.1.3/Tez 0.10.2; other services keep the Ambari default Java home.</description>
+    <value>{}</value>
+    <description>JSON map of service or component names to a pre-installed Java home and feature version. Component entries take precedence. Example: {"SOLR":{"home":"/usr/lib/jvm/java-17","version":17}}</description>
     <value-attributes>
       <empty-value-valid>true</empty-value-valid>
     </value-attributes>
