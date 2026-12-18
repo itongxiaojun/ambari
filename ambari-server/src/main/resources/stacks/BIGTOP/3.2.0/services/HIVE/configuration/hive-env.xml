@@ -457,7 +457,7 @@ fi
 # Make the Iceberg Hive runtime available for Hive on Tez/MR even when the
 # aux path was customized. Skip it when the jar is absent (other stacks).
 ICEBERG_AUX_JAR="{{hive_home_shell}}/lib/iceberg-hive-runtime-1.6.1.jar"
-if [ -f "${ICEBERG_AUX_JAR}" ] && ! printf '%s\n' "${HIVE_AUX_JARS_PATH:-}" | grep -Fq "${ICEBERG_AUX_JAR}"; then
+if [ -f "${ICEBERG_AUX_JAR}" ] &amp;&amp; ! printf '%s\n' "${HIVE_AUX_JARS_PATH:-}" | grep -Fq "${ICEBERG_AUX_JAR}"; then
   export HIVE_AUX_JARS_PATH="${HIVE_AUX_JARS_PATH:+${HIVE_AUX_JARS_PATH},}${ICEBERG_AUX_JAR}"
 fi
 
