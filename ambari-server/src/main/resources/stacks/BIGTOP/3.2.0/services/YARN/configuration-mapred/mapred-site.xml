@@ -21,7 +21,7 @@
   <!-- i/o properties -->
   <property>
     <name>mapreduce.task.io.sort.mb</name>
-    <value>358</value>
+    <value>256</value>
     <description>
       The total amount of buffer memory to use while sorting files, in megabytes.
       By default, gives each merge stream 1MB, which should minimize seeks.
@@ -177,7 +177,7 @@
   </property>
   <property>
     <name>mapreduce.map.memory.mb</name>
-    <value>512</value>
+    <value>1024</value>
     <description>Virtual memory for single Map task</description>
     <display-name>Map Memory</display-name>
     <value-attributes>
@@ -393,7 +393,7 @@
   </property>
   <property>
     <name>mapreduce.map.java.opts</name>
-    <value>-Xmx410m</value>
+    <value>-Xmx820m</value>
     <description>
       Larger heap-size for child jvms of maps.
     </description>
@@ -408,7 +408,7 @@
   </property>
   <property>
     <name>mapreduce.reduce.java.opts</name>
-    <value>-Xmx756m</value>
+    <value>-Xmx820m</value>
     <description>
       Larger heap-size for child jvms of reduces.
     </description>
