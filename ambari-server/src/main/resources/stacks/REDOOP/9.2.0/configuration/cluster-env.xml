@@ -56,8 +56,8 @@
   </property>
   <property>
     <name>bigtop_base_version</name>
-    <value>3.3.0</value>
-    <description>Bigtop base version underneath the REDOOP stack version.</description>
+    <value>9.2.0</value>
+    <description>Bigtop product version underneath the REDOOP stack version (source baseline 3.3.0).</description>
     <value-attributes>
       <type>string</type>
       <read-only>true</read-only>
