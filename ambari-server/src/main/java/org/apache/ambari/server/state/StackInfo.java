@@ -395,7 +395,7 @@ public class StackInfo implements Comparable<StackInfo>, Validable {
     }
 
     StackVersionResponse response = new StackVersionResponse(getVersion(),
-        isActive(), getParentStackVersion(), getConfigTypeAttributes(),
+        isActive(), getParentStackVersionOnly(), getConfigTypeAttributes(),
         serviceDescriptorFiles,
         null == upgradePacks ? Collections.emptySet() : upgradePacks.keySet(),
         isValid(), getErrors(), getMinJdk(), getMaxJdk());
@@ -418,6 +418,31 @@ public class StackInfo implements Comparable<StackInfo>, Validable {
 
   public void setParentStackVersion(String parentStackVersion) {
     this.parentStackVersion = parentStackVersion;
+  }
+
+  /**
+   * Returns the stack name of the parent stack. A parent reference may be
+   * either a bare version (same stack, e.g. "3.2.0") or a qualified
+   * "STACK/VERSION" reference (e.g. "BIGTOP/3.3.0") used by a branded child
+   * stack such as REDOOP/9.2.0.
+   */
+  public String getParentStackName() {
+    if (parentStackVersion == null || parentStackVersion.isEmpty()) {
+      return null;
+    }
+    int slash = parentStackVersion.indexOf('/');
+    return slash > 0 ? parentStackVersion.substring(0, slash) : name;
+  }
+
+  /**
+   * Returns the version part of the parent stack reference.
+   */
+  public String getParentStackVersionOnly() {
+    if (parentStackVersion == null || parentStackVersion.isEmpty()) {
+      return null;
+    }
+    int slash = parentStackVersion.indexOf('/');
+    return slash > 0 ? parentStackVersion.substring(slash + 1) : parentStackVersion;
   }
 
   public StackRoleCommandOrder getRoleCommandOrder() {

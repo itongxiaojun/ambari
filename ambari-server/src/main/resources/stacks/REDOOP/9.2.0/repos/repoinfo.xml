@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<reposinfo>
+  <os family="redhat8">
+    <repo>
+      <baseurl>http://192.168.100.103:8081/repository/raw/redoop/9.2.0/rpms/</baseurl>
+      <repoid>REDOOP-9.2.0</repoid>
+      <reponame>redoop</reponame>
+    </repo>
+  </os>
+  <os family="redhat9">
+    <repo>
+      <baseurl>http://192.168.100.103:8081/repository/raw/redoop/9.2.0/rpms/</baseurl>
+      <repoid>REDOOP-9.2.0</repoid>
+      <reponame>redoop</reponame>
+    </repo>
+  </os>
+  <os family="openeuler22">
+    <repo>
+      <baseurl>http://192.168.100.103:8081/repository/raw/redoop/9.2.0/rpms/</baseurl>
+      <repoid>REDOOP-9.2.0</repoid>
+      <reponame>redoop</reponame>
+    </repo>
+  </os>
+</reposinfo>

@@ -120,7 +120,7 @@ def validate_host(value, name):
 
 
 def validate_bigtop_stack(stack_name, stack_version):
-  if stack_name != "BIGTOP":
+  if stack_name not in ("BIGTOP", "REDOOP"):
     raise Fail("Spark scripts only support the BIGTOP stack")
   if not isinstance(stack_version, str) or _VERSION_PATTERN.fullmatch(stack_version) is None:
     raise Fail("BIGTOP stack version is invalid")

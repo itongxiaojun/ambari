@@ -82,7 +82,7 @@ def bounded_int(value, name, minimum, maximum):
 
 
 def validate_bigtop_stack(stack_name, stack_version):
-  if stack_name != "BIGTOP":
+  if stack_name not in ("BIGTOP", "REDOOP"):
     raise Fail("Kerberos service scripts only support the BIGTOP stack")
   if (
     not isinstance(stack_version, str)

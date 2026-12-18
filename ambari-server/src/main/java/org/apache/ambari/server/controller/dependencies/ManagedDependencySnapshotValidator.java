@@ -53,8 +53,10 @@ import org.apache.ambari.server.controller.dependencies.security.ManagedZooKeepe
 /** Pure construction and validation of an approved managed-dependency snapshot. */
 public final class ManagedDependencySnapshotValidator {
   public static final int FINGERPRINT_SCHEMA_VERSION = 1;
-  private static final String SUPPORTED_STACK_NAME = "BIGTOP";
-  private static final String SUPPORTED_STACK_VERSION = "3.3.0";
+  private static final java.util.Set<String> SUPPORTED_STACKS =
+      java.util.Set.of("BIGTOP", "REDOOP");
+  private static final java.util.Set<String> SUPPORTED_STACK_VERSIONS =
+      java.util.Set.of("3.3.0", "9.2.0");
   private static final String STANDARD_HA_FAILOVER_PROVIDER =
       "org.apache.hadoop.hdfs.server.namenode.ha.ConfiguredFailoverProxyProvider";
   private static final Pattern HOST = Pattern.compile("[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?");
@@ -307,7 +309,7 @@ public final class ManagedDependencySnapshotValidator {
         || providerVersion.resolvedVersions().isEmpty()
         || !consumerVersion.resolvedEquivalent(providerVersion)) {
       issues.add(issue(ManagedDependencyErrorCode.DEPENDENCY_VERSION_UNSUPPORTED,
-          "Consumer and provider must use active BIGTOP-3.3.0 repositories with equal resolved version metadata."));
+          "Consumer and provider must use active BIGTOP-3.3.0 or REDOOP-9.2.0 repositories with equal resolved version metadata."));
     }
     if (!providerVersion.clientFeatures().containsAll(consumerVersion.clientFeatures())
         || !provider.unsupportedFeatures().isEmpty()) {
@@ -912,8 +914,8 @@ public final class ManagedDependencySnapshotValidator {
 
   private static boolean isSupportedActiveVersion(ManagedDependencyVersion version) {
     return version.active()
-        && SUPPORTED_STACK_NAME.equals(version.stackName())
-        && SUPPORTED_STACK_VERSION.equals(version.stackVersion());
+        && SUPPORTED_STACKS.contains(version.stackName())
+        && SUPPORTED_STACK_VERSIONS.contains(version.stackVersion());
   }
 
   private static SortedMap<String, String> filter(Map<String, String> source,

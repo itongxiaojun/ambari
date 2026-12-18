@@ -73,7 +73,7 @@
     </property>
     <property>
         <name>spark_home</name>
-        <value>/usr/bigtop/current/spark-client</value>
+        <value>{{stack_root}}/current/spark-client</value>
         <value-attributes>
             <type>directory</type>
         </value-attributes>

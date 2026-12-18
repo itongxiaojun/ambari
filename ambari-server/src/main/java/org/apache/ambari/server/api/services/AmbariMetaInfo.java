@@ -772,10 +772,11 @@ public class AmbariMetaInfo {
     List<String> parents = new ArrayList<>();
     try {
       StackInfo stackInfo = getStack(stackName, version);
-      String parentVersion = stackInfo.getParentStackVersion();
+      String parentStackName = stackInfo.getParentStackName();
+      String parentVersion = stackInfo.getParentStackVersionOnly();
       if (parentVersion != null) {
         parents.add(parentVersion);
-        parents.addAll(getStackParentVersions(stackName, parentVersion));
+        parents.addAll(getStackParentVersions(parentStackName, parentVersion));
       }
     } catch (AmbariException e) {
       // parent was not found.

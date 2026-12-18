@@ -61,7 +61,8 @@ public record ManagedDependencyVersion(
   /** BIGTOP service metadata appends the package release to the upstream version. */
   public static String clientSoftwareVersion(String stackName, String serviceVersion) {
     Objects.requireNonNull(serviceVersion, "serviceVersion");
-    if ("BIGTOP".equals(stackName) && serviceVersion.matches("[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+")) {
+    if (("BIGTOP".equals(stackName) || "REDOOP".equals(stackName))
+        && serviceVersion.matches("[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+")) {
       return serviceVersion.substring(0, serviceVersion.lastIndexOf('-'));
     }
     return serviceVersion;
