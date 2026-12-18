@@ -452,6 +452,7 @@ if [ -z "${HIVE_AUX_JARS_PATH:-}" ]; then
   else
     export HIVE_AUX_JARS_PATH={{hive_hcatalog_home_shell}}/share/hcatalog/hcatalog-core.jar
   fi
+  export HIVE_AUX_JARS_PATH="${HIVE_AUX_JARS_PATH},{{hive_home_shell}}/lib/iceberg-hive-runtime-1.6.1.jar"
 fi
 
     </value>

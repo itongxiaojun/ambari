@@ -30,6 +30,7 @@ from resource_management.libraries.functions import stack_select
 from resource_management.libraries.functions.format import format
 from resource_management.libraries.functions.version import format_stack_version
 from resource_management.libraries.functions.default import default
+from resource_management.libraries.functions.java_home import resolve_java_home
 from resource_management.libraries.functions import get_kinit_path
 from resource_management.libraries.functions.get_not_managed_resources import (
   get_not_managed_resources,
@@ -123,7 +124,8 @@ if security_enabled:
   tez_utils.validate_absolute_path(hdfs_user_keytab, "hadoop-env/hdfs_user_keytab")
 
 java64_home = tez_utils.validate_absolute_path(
-  config["ambariLevelParams"]["java_home"], "ambariLevelParams/java_home"
+  resolve_java_home("TEZ", default_home=config["ambariLevelParams"]["java_home"]),
+  "ambariLevelParams/java_home"
 )
 tez_conf_dir_shell = quote_bash_args(tez_conf_dir)
 hadoop_home_shell = quote_bash_args(hadoop_home)

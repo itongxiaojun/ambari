@@ -46,6 +46,7 @@ from resource_management.libraries.functions.get_not_managed_resources import (
   get_not_managed_resources,
 )
 from resource_management.libraries.functions.default import default
+from resource_management.libraries.functions.java_home import resolve_java_home
 from resource_management.libraries.functions.expect import expect
 from resource_management.libraries.functions import is_empty
 from resource_management.libraries.functions.setup_ranger_plugin_xml import (
@@ -234,7 +235,9 @@ rm_hosts = normalize_network_hosts(
   "clusterHostInfo/resourcemanager_hosts",
 )
 rm_host = rm_hosts[0]
-java64_home = config["ambariLevelParams"]["java_home"]
+java64_home = resolve_java_home(
+  "YARN", default_home=config["ambariLevelParams"]["java_home"]
+)
 java_exec = format("{java64_home}/bin/java")
 java_version = expect("/ambariLevelParams/java_version", int)
 

@@ -40,6 +40,7 @@ from resource_management.libraries.functions.version import (
   get_major_version,
 )
 from resource_management.libraries.functions.default import default
+from resource_management.libraries.functions.java_home import resolve_java_home
 from resource_management.libraries.functions.expect import expect
 from resource_management.libraries.functions import get_klist_path
 from resource_management.libraries.functions import get_kinit_path
@@ -498,7 +499,9 @@ HdfsResource = functools.partial(
 
 name_node_params = default("/commandParams/namenode", None)
 
-java_home = config["ambariLevelParams"]["java_home"]
+java_home = resolve_java_home(
+  "HDFS", default_home=config["ambariLevelParams"]["java_home"]
+)
 java_exec = format("{java_home}/bin/java")
 
 ambari_java_home = config['ambariLevelParams']['ambari_java_home']
