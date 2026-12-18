@@ -468,8 +468,9 @@ public class MpackPlanner {
       prefixes.add("stacks/" + current.getName() + "/" + current.getVersion() + "/");
       current.getExtensions().forEach(extension -> prefixes.add(
           "extensions/" + extension.getName() + "/" + extension.getVersion() + "/"));
-      String parent = current.getParentStackVersion();
-      current = parent == null || parent.isEmpty() ? null : definitions.getStack(current.getName(), parent);
+      String parentName = current.getParentStackName();
+      String parent = current.getParentStackVersionOnly();
+      current = parent == null || parent.isEmpty() ? null : definitions.getStack(parentName, parent);
     }
     Map<String, MpackSnapshots.Resource> result = new TreeMap<>();
     snapshot.resources().forEach((path, value) -> {

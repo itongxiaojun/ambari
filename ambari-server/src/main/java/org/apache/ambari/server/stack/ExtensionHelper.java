@@ -161,7 +161,12 @@ public class ExtensionHelper {
       return false;
     }
 
-    return isExtensionService(stackManager, stack.getName(), stack.getParentStackVersion(), serviceName, extensionName);
+    String parentName = stack.getParentStackName();
+    String parentVersion = stack.getParentStackVersionOnly();
+    if (parentName == null || parentVersion == null) {
+      return false;
+    }
+    return isExtensionService(stackManager, parentName, parentVersion, serviceName, extensionName);
   }
 
   private static boolean isExtensionService(StackManager stackManager, String stackName, String stackVersion, String serviceName, String extensionName) {
@@ -178,7 +183,12 @@ public class ExtensionHelper {
       return true;
     }
     else {
-      return isExtensionService(stackManager, stackName, stack.getParentStackVersion(), serviceName, extensionName);
+      String parentName = stack.getParentStackName();
+      String parentVersion = stack.getParentStackVersionOnly();
+      if (parentName == null || parentVersion == null) {
+        return false;
+      }
+      return isExtensionService(stackManager, parentName, parentVersion, serviceName, extensionName);
     }
   }
 
