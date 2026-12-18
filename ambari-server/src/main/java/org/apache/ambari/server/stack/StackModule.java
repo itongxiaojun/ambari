@@ -283,12 +283,14 @@ public class StackModule extends BaseModule<StackModule, StackInfo> implements V
       String parentVersion, Map<String, StackModule> allStacks, Map<String, ServiceModule> commonServices, Map<String, ExtensionModule> extensions)
       throws AmbariException {
 
-    String parentStackKey = stackInfo.getName() + StackManager.PATH_DELIMITER + parentVersion;
+    String parentStackName = stackInfo.getParentStackName();
+    String parentStackVersion = stackInfo.getParentStackVersionOnly();
+    String parentStackKey = parentStackName + StackManager.PATH_DELIMITER + parentStackVersion;
     StackModule parentStack = allStacks.get(parentStackKey);
 
     if (parentStack == null) {
       throw new AmbariException("Stack '" + stackInfo.getName() + ":" + stackInfo.getVersion() +
-          "' specifies a parent that doesn't exist");
+          "' specifies a parent that doesn't exist: " + parentStackName + "/" + parentStackVersion);
     }
 
     resolveStack(parentStack, allStacks, commonServices, extensions);

@@ -87,7 +87,7 @@
   <property>
     <name>spark_home</name>
     <display-name>Spark Home</display-name>
-    <value>/usr/bigtop/current/spark-client</value>
+    <value>{{stack_root}}/current/spark-client</value>
     <description>Spark Home</description>
     <on-ambari-upgrade add="false"/>
   </property>
