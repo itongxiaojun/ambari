@@ -211,6 +211,16 @@
 	  </excludes>
     </fileSet>
     <fileSet>
+      <fileMode>755</fileMode>
+      <directory>src/main/resources/stacks/REDOOP</directory>
+      <outputDirectory>/var/lib/ambari-server/resources/stacks/REDOOP</outputDirectory>
+      <excludes>
+        <exclude>**/__pycache__/**</exclude>
+        <exclude>**/*.pyc</exclude>
+        <exclude>**/*.pyo</exclude>
+	  </excludes>
+    </fileSet>
+    <fileSet>
       <directoryMode>700</directoryMode>
       <directory>src/main/resources/mpacks-v2</directory>
       <outputDirectory>/var/lib/ambari-server/resources/mpacks-v2</outputDirectory>
