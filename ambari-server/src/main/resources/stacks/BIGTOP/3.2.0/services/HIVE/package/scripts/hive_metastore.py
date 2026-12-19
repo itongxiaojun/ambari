@@ -68,7 +68,13 @@ class HiveMetastore(Script):
     if params.init_metastore_schema:
       create_metastore_schema()  # execute without config lock
 
-    create_hive_metastore_schema()  # before starting metastore create info schema
+    try:
+      create_hive_metastore_schema()  # before starting metastore create info schema
+    except Exception as error:
+      Logger.warning(
+        "Hive SYS schema initialization skipped: %s",
+        error,
+      )
 
     hive_service("metastore", action="start", upgrade_type=upgrade_type)
 
