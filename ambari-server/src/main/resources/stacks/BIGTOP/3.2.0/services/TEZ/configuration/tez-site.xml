@@ -60,7 +60,7 @@
   </property>
   <property>
     <name>tez.am.launch.cmd-opts</name>
-    <value>-verbose:gc -Xlog:gc*,safepoint::time,uptime -XX:+UseNUMA -XX:+UseParallelGC{{heap_dump_opts}}</value>
+    <value>-verbose:gc -XX:+UseNUMA -XX:+UseParallelGC{{heap_dump_opts}}</value>
     <description>Java options for the Tez AppMaster process. The Xmx value is derived based on tez.am.resource.memory.mb and is 80% of the value by default.
       Used only if the value is not specified explicitly by the DAG definition.
     </description>
@@ -106,7 +106,7 @@
   </property>
   <property>
     <name>tez.task.launch.cmd-opts</name>
-    <value>-verbose:gc -Xlog:gc*,safepoint::time,uptime -XX:+UseNUMA -XX:+UseParallelGC{{heap_dump_opts}}</value>
+    <value>-verbose:gc -XX:+UseNUMA -XX:+UseParallelGC{{heap_dump_opts}}</value>
     <description>Java options for tasks. The Xmx value is derived based on tez.task.resource.memory.mb and is 80% of this value by default.
       Used only if the value is not specified explicitly by the DAG definition.
     </description>
