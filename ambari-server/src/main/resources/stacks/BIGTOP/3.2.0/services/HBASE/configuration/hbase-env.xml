@@ -207,7 +207,7 @@ export HBASE_MANAGES_ZK=false
 export HBASE_JAVA_IO_TMPDIR={{java_io_tmpdir_shell}}
 
 export SERVER_GC_OPTS="-Xlog:gc*:file=${HBASE_LOG_DIR}/${HBASE_LOGFILE:-hbase-server}.gc:time,uptime,level,tags:filecount=10,filesize=100M"
-export HBASE_OPTS="${HBASE_OPTS:-} -XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:-ResizePLAB -XX:ErrorFile=${HBASE_LOG_DIR}/hs_err_pid%p.log -Djava.io.tmpdir=${HBASE_JAVA_IO_TMPDIR}"
+export HBASE_OPTS="${HBASE_OPTS:-} --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:-ResizePLAB -XX:ErrorFile=${HBASE_LOG_DIR}/hs_err_pid%p.log -Djava.io.tmpdir=${HBASE_JAVA_IO_TMPDIR}"
 export HBASE_MASTER_OPTS="${HBASE_MASTER_OPTS:-} -Xmx{{master_heapsize}} -XX:ParallelGCThreads={{parallel_gc_threads}}"
 export HBASE_REGIONSERVER_OPTS="${HBASE_REGIONSERVER_OPTS:-} -Xms{{regionserver_heapsize}} -Xmx{{regionserver_heapsize}} -Xmn{{regionserver_xmn_size}} -XX:ParallelGCThreads={{parallel_gc_threads}}"
 

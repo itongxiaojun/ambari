@@ -560,7 +560,7 @@ limitations under the License.
   </property>
   <property>
     <name>javax.jdo.option.ConnectionURL</name>
-    <value>jdbc:mariadb://localhost/hive?createDatabaseIfNotExist=true</value>
+    <value>jdbc:mariadb://localhost/hive?createDatabaseIfNotExist=true&amp;useMysqlMetadata=true</value>
     <display-name>Database URL</display-name>
     <description>JDBC connect string for a JDBC metastore</description>
     <value-attributes>
