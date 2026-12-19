@@ -69,7 +69,7 @@
       # For more on why as well as other possible settings,
       # see http://wiki.apache.org/hadoop/PerformanceTuning
       YARN_HBASE_LOG_DIR={{yarn_hbase_log_dir_shell}}
-      export SERVER_GC_OPTS="-Xlog:gc*:file=${YARN_HBASE_LOG_DIR}/gc.log:time,uptime,level,tags:filecount=10,filesize=100M"
+      export SERVER_GC_OPTS=""
 
       # Uncomment and adjust to enable JMX exporting
       # See jmxremote.password and jmxremote.access in $JRE_HOME/lib/management to configure remote password access.

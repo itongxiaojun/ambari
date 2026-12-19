@@ -137,7 +137,7 @@ limitations under the License.
   </property>
   <property>
     <name>hive.tez.java.opts</name>
-    <value>-server -Djava.net.preferIPv4Stack=true -XX:NewRatio=8 -XX:+UseNUMA -XX:+UseG1GC -XX:+ResizeTLAB -Xlog:gc*</value>
+    <value>-server -Djava.net.preferIPv4Stack=true -XX:NewRatio=8 -XX:+UseNUMA -XX:+UseG1GC -XX:+ResizeTLAB</value>
     <description>Java command line options for Tez.</description>
     <on-ambari-upgrade add="false"/>
   </property>
