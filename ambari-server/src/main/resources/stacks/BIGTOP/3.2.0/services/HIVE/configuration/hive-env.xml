@@ -414,9 +414,12 @@
     <value>
 umask 0027
 
+export JAVA_HOME=/usr/lib/jvm/jre-1.8.0-openjdk
+
 export HADOOP_HOME=${HADOOP_HOME:-{{hadoop_home_shell}}}
 export HIVE_HOME=${HIVE_HOME:-{{hive_home_shell}}}
 export HIVE_CONF_DIR=${HIVE_CONF_DIR:-{{hive_conf_dir_shell}}}
+export HADOOP_CLASSPATH="/etc/tez/conf:/opt/redoop/current/tez-client/*:/opt/redoop/current/tez-client/lib/*${HADOOP_CLASSPATH:+:$HADOOP_CLASSPATH}"
 export METASTORE_PORT={{hive_metastore_port}}
 
 if [ "${SERVICE:-}" = "metastore" ]; then

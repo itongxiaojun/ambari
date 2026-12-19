@@ -2058,4 +2058,10 @@ limitations under the License.
     </description>
     <on-ambari-upgrade add="true"/>
   </property>
+  <property>
+    <name>hive.execution.engine</name>
+    <value>tez</value>
+    <display-name>Hive Execution Engine</display-name>
+    <description>Default Hive query execution engine for the Redoop 9.2.0 stack.</description>
+  </property>
 </configuration>
