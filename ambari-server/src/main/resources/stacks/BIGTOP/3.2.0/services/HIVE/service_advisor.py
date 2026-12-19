@@ -271,7 +271,7 @@ class HiveRecommender(service_advisor.ServiceAdvisor):
     host = mysql_hosts[0]["Hosts"]["host_name"]
     put_hive_site(
       "javax.jdo.option.ConnectionURL",
-      f"jdbc:mariadb://{host}/{schema}?createDatabaseIfNotExist=true",
+      f"jdbc:mariadb://{host}/{schema}?createDatabaseIfNotExist=true&useMysqlMetadata=true",
     )
 
   def _metastore_port(self, configurations, services):
