@@ -562,6 +562,13 @@ else:
   mysql_conf_dir = "/etc/my.cnf.d"
 
 mariadb_jdbc_driver_jar = "/usr/share/java/mariadb-java-client.jar"
+if not os.path.isfile(mariadb_jdbc_driver_jar):
+  # Rocky/RHEL 8 ships the MariaDB JDBC driver at /usr/lib/java; other
+  # distributions use /usr/share/java. Accept the package-provided path
+  # without requiring a manual symlink on the target hosts.
+  _rocky_mariadb_jar = "/usr/lib/java/mariadb-java-client.jar"
+  if os.path.isfile(_rocky_mariadb_jar):
+    mariadb_jdbc_driver_jar = _rocky_mariadb_jar
 
 hive_site_config = dict(config["configurations"]["hive-site"])
 hive_site_config["hive.execution.engine"] = "tez"
