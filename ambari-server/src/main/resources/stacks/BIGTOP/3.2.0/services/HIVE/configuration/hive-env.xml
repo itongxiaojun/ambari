@@ -450,10 +450,12 @@ export HADOOP_CLIENT_OPTS="${HADOOP_CLIENT_OPTS} -XX:+HeapDumpOnOutOfMemoryError
 {% endif %}
 
 if [ -z "${HIVE_AUX_JARS_PATH:-}" ]; then
-  if [ -d {{hive_hcatalog_home_shell}} ]; then
-    export HIVE_AUX_JARS_PATH={{hive_hcatalog_home_shell}}/share/hcatalog/hive-hcatalog-core-*.jar
-  else
-    export HIVE_AUX_JARS_PATH={{hive_hcatalog_home_shell}}/share/hcatalog/hcatalog-core.jar
+  # Hive resolves HIVE_AUX_JARS_PATH entries as concrete files; a path with a
+  # wildcard is passed to Tez/MR resource localization verbatim and fails.
+  if [ -f {{hive_hcatalog_home_shell}}/share/hcatalog/hive-hcatalog-core.jar ]; then
+    export HIVE_AUX_JARS_PATH={{hive_hcatalog_home_shell}}/share/hcatalog/hive-hcatalog-core.jar
+  elif [ -f {{hive_home_shell}}/lib/hive-hcatalog-core.jar ]; then
+    export HIVE_AUX_JARS_PATH={{hive_home_shell}}/lib/hive-hcatalog-core.jar
   fi
 fi
 

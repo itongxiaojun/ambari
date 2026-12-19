@@ -74,7 +74,7 @@
   </property>
   <property>
     <name>tez.am.launch.env</name>
-    <value>LD_LIBRARY_PATH={{hadoop_home}}/lib/native</value>
+    <value>LD_LIBRARY_PATH={{hadoop_home}}/lib/native,JAVA_HOME=/usr/lib/jvm/jre-1.8.0-openjdk</value>
     <description>
         Additional execution environment entries for tez. This is not an additive property. You must preserve the original value if
         you want to have access to native libraries.
@@ -106,7 +106,7 @@
   </property>
   <property>
     <name>tez.task.launch.cmd-opts</name>
-    <value>-verbose:gc -XX:+UseNUMA -XX:+UseParallelGC{{heap_dump_opts}}</value>
+    <value>-verbose:gc -XX:+UseNUMA{{heap_dump_opts}}</value>
     <description>Java options for tasks. The Xmx value is derived based on tez.task.resource.memory.mb and is 80% of this value by default.
       Used only if the value is not specified explicitly by the DAG definition.
     </description>
@@ -120,7 +120,7 @@
   </property>
   <property>
     <name>tez.task.launch.env</name>
-    <value>LD_LIBRARY_PATH={{hadoop_home}}/lib/native</value>
+    <value>LD_LIBRARY_PATH={{hadoop_home}}/lib/native,JAVA_HOME=/usr/lib/jvm/jre-1.8.0-openjdk</value>
     <description>
       Additional execution environment entries for tez. This is not an additive property. You must preserve the original value if
       you want to have access to native libraries.
