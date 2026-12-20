@@ -459,12 +459,18 @@ if [ -z "${HIVE_AUX_JARS_PATH:-}" ]; then
   fi
 fi
 
-# Make the Iceberg Hive runtime available for Hive on Tez/MR even when the
-# aux path was customized. Skip it when the jar is absent (other stacks).
-ICEBERG_AUX_JAR="{{hive_home_shell}}/lib/iceberg-hive-runtime-1.6.1.jar"
-if [ -f "${ICEBERG_AUX_JAR}" ] &amp;&amp; ! printf '%s\n' "${HIVE_AUX_JARS_PATH:-}" | grep -Fq "${ICEBERG_AUX_JAR}"; then
-  export HIVE_AUX_JARS_PATH="${HIVE_AUX_JARS_PATH:+${HIVE_AUX_JARS_PATH},}${ICEBERG_AUX_JAR}"
-fi
+# Make the Iceberg Hive runtime and the Hive metastore client dependencies
+# available for Hive on Tez/MR even when the aux path was customized. The MR
+# ApplicationMaster needs fb303/thrift during Iceberg job commit on Hive 3.1.3.
+# Skip missing jars (other stacks) and keep entries to concrete files.
+for AUX_JAR in \
+  "{{hive_home_shell}}/lib/iceberg-hive-runtime-1.6.1.jar" \
+  "{{hive_home_shell}}/lib/libfb303-0.9.3.jar" \
+  "{{hive_home_shell}}/lib/libthrift-0.9.3.jar"; do
+  if [ -f "${AUX_JAR}" ] &amp;&amp; ! printf '%s\n' "${HIVE_AUX_JARS_PATH:-}" | grep -Fq "${AUX_JAR}"; then
+    export HIVE_AUX_JARS_PATH="${HIVE_AUX_JARS_PATH:+${HIVE_AUX_JARS_PATH},}${AUX_JAR}"
+  fi
+done
 
     </value>
     <value-attributes>
